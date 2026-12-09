@@ -1,0 +1,184 @@
+{
+ "_comment": [
+  "Careers pages of companies on no ATS we can read. An EXAMPLE: copy it to",
+  "pages.json and edit. This is the hidden-role machine and it matters most -",
+  "a role on a company's own recruitment domain is on no aggregator, so the",
+  "developers watching the usual boards never see it.",
+  "",
+  "THE PATTERN, which is mechanical:",
+  "  1. A corporate /jobs page is often a HUB, not a job list.",
+  "  2. The roles live on a separate recruitment domain. Dutch employers use",
+  "     werkenbij<company>.nl almost as a convention; others use jobs.,",
+  "     careers. or vacatures. Follow redirects.",
+  "  3. Read THAT domain's robots.txt. It usually permits crawling and",
+  "     declares a sitemap.",
+  "  4. The sitemap lists every vacancy with a lastmod, and the slug carries",
+  "     the title - so roles can be filtered without fetching one posting.",
+  "  5. The postings carry JSON-LD JobPosting if the full text is wanted.",
+  "This works even where the pages are JS-rendered, which is what makes a",
+  "`sitemap` source better than a `browser` one.",
+  "",
+  "EVERY source must record its own robots.txt check with a date, and pages.py",
+  "skips any that does not. `_blocked` is the sites we must NOT fetch and why;",
+  "`_hand_check` is sites we MAY read and cannot, which the report prints for",
+  "a person to open. Keep those two apart - they mean opposite things.",
+  "",
+  "`place` says which of boards.json's places a source serves, so a search",
+  "that does not include that place skips it instead of polling it daily."
+ ],
+ "_place_comment": "`place` on a source is the place its roles are IN, added 2026-12-01, when the search was cut to one country. pages.py skips a source whose place is not in boards.json's match.places, so under a Spain-only search the nine Dutch careers pages cost nothing and Glovo is the only one polled. That phase was 58 seconds a run, the second longest, for roles that could never match. Nothing is removed: put `nl` back in match.places and all nine resume, with their robots.txt checks and notes intact. A source with no `place` is read as `nl`, which is what every source was before Spain.",
+ "sources": [
+  {
+   "name": "Booking.com",
+   "kind": "json",
+   "url": "https://jobs.booking.com/api/jobs?page={page}&location=Amsterdam&internal=false",
+   "pages": 7,
+   "delay": 5,
+   "robots": "jobs.booking.com, checked 2026-11-10: 'User-agent: * / Allow: / / crawl-delay: 5'. The 5s delay is theirs and is honoured. careers.booking.com disallows /api/ - that is a different host; this endpoint is on jobs.booking.com, which disallows nothing.",
+   "found_via": "the page is JS-rendered; this is the endpoint its own front end calls. location=Amsterdam narrows 114 listings to 60, so 7 pages of 10 covers it in about 30s at their 5s crawl-delay. Booking's ATS is iCIMS, which is where apply_url points.",
+   "jobs_path": "jobs",
+   "fields": {
+    "id": "slug",
+    "title": "title",
+    "location": "full_location",
+    "city": "city",
+    "country": "country",
+    "url": "apply_url",
+    "posted": "posted_date"
+   },
+   "place": "nl"
+  },
+  {
+   "name": "Picnic",
+   "kind": "browser",
+   "url": "https://jobs.picnic.app/en/",
+   "robots": "jobs.picnic.app, checked 2026-11-10: groups for Googlebot, Bingbot, Slurp, cohere-ai, CCBot and FacebookBot only, each disallowed from /api/ and /*/consumer/. No '*' group, so a generic client is permitted - but /api/ is off limits in spirit, and that is where the roles come from.",
+   "note": "JS-rendered AND lazy-loaded: the roles only appear after scrolling, and they come from /api/, which their robots.txt disallows for crawlers. The browser pane reads them fine - checked by hand 2026-11-10, which is how the Front-End Engineer (React / React Native) role was found. Vacancy URLs look like /en/vacancies/<id>/engineering/<slug>/amsterdam/north-holland/netherlands.",
+   "place": "nl"
+  },
+  {
+   "name": "Mediahuis",
+   "kind": "sitemap",
+   "url": "https://www.werkenbijmediahuis.nl/.xml",
+   "robots": "www.werkenbijmediahuis.nl, checked 2026-11-13: 'user-agent: * / disallow:' - an empty Disallow, which permits everything, and it declares the sitemap at /.xml used here.",
+   "note": "The old entry pointed at www.mediahuis.com/en/jobs, which is a GROUP HUB, not a job list: it only links out to per-country job sites, so it could never have yielded a role. The Dutch roles are on a separate domain, werkenbijmediahuis.nl, whose sitemap lists every vacancy with a lastmod and carries the job title in the URL slug - no JavaScript needed. Postings there have JSON-LD JobPosting, the same shape jobthing.py already parses. This is how the Senior Fullstack Developer role (vacatures/382319) would have been found: 71 seconds by hand on 2026-11-13. Sister sites: jobs.mediahuis.be (Allow: /, crawl-delay 5) and careers.mediahuis.ie. NRC is excluded - see _blocked.",
+   "site": "https://www.werkenbijmediahuis.nl/",
+   "path_contains": "/vacatures/",
+   "place": "nl"
+  },
+  {
+   "name": "TomTom",
+   "kind": "browser",
+   "url": "https://www.tomtom.com/careers/joboverview/",
+   "robots": "www.tomtom.com, checked 2026-11-10: '*' disallows only */account/ and /newsroom/tag/, and a second group naming Claude-User, ClaudeBot and other agents says 'Allow: /'.",
+   "note": "JS-rendered, 26 roles across 2 pages; the browser pane reads them. Checked by hand 2026-11-10: the only Amsterdam role in a scored family was Senior AI Engineer. TomTom roles also reach jobthing.nl.",
+   "place": "nl"
+  },
+  {
+   "name": "ABN AMRO",
+   "kind": "sitemap",
+   "url": "https://www.werkenbijabnamro.nl/sitemap.xml",
+   "path_contains": "/vacature/",
+   "robots": "www.werkenbijabnamro.nl, checked 2026-11-13: '*' group with no 'Disallow: /', and it declares the sitemap used here.",
+   "note": "Reached by following werkenbijabnamro.nl - the werkenbij<company>.nl convention. 140 of its 140 sitemap URLs are under /vacature/<id>/<slug>, so it is a pure vacancy sitemap. No city in the URL, and ABN AMRO hires across the country, so this claims the Netherlands and scores 2 for location.",
+   "location": "Netherlands",
+   "place": "nl"
+  },
+  {
+   "name": "Schiphol",
+   "kind": "sitemap",
+   "url": "https://www.schipholcareers.nl/sitemap.xml",
+   "path_contains": "/vacatures/",
+   "robots": "www.schipholcareers.nl, checked 2026-11-13: '*' group with no 'Disallow: /', and it declares the sitemap used here.",
+   "note": "Reached by following werkenbijschiphol.nl, which redirects here. 58 of 386 URLs are vacancies under /vacatures/<category>/<slug>; the rest are FAQs and news, which path_contains filters out. Schiphol is Haarlemmermeer, not Amsterdam, so this claims the Netherlands rather than the city.",
+   "location": "Netherlands",
+   "place": "nl"
+  },
+  {
+   "name": "Backbase",
+   "kind": "sitemap",
+   "url": "https://www.backbase.com/sitemap.xml",
+   "path_contains": "/careers/jobs/",
+   "robots": "www.backbase.com, checked 2026-11-13: '*' group with no 'Disallow: /', and it declares the sitemap used here.",
+   "note": "boards.json records Backbase as reachable on no permitted ATS, which is exactly why it is here. 61 postings under /careers/jobs/<id>-<slug> - including senior AI, platform and iOS engineer roles. CAVEAT: the URL carries no city and Backbase hires globally, so claiming the Netherlands over-states some rows. Amsterdam is its HQ and the title filter removes most of the rest; verify the location before drafting. Enriching from each posting's JSON-LD would fix it properly.",
+   "location": "Netherlands",
+   "place": "nl"
+  },
+  {
+   "name": "Optiver",
+   "kind": "sitemap",
+   "url": "https://www.optiver.com/sitemap.xml",
+   "path_contains": "/join-us/jobs/",
+   "robots": "www.optiver.com, checked 2026-11-13: '*' group with no 'Disallow: /', and it declares the sitemap used here.",
+   "note": "232 postings under /join-us/jobs/<team>/<city>/<slug>/. The city is IN THE PATH and most roles are Shanghai, London, Sydney or Chicago, so this source sets location_from_path: calling them all Netherlands would be false. A city the matcher doesn't know correctly drops the row.",
+   "location_from_path": true,
+   "place": "nl"
+  },
+  {
+   "name": "FD Mediagroep",
+   "kind": "sitemap",
+   "url": "https://werkenbijfdmediagroep.nl/sitemap.xml",
+   "path_contains": "/vacature/",
+   "robots": "werkenbijfdmediagroep.nl, checked 2026-11-13: '*' group with no 'Disallow: /', and it declares the sitemap used here.",
+   "note": "Het Financieele Dagblad and BNR, Amsterdam. Added for the Mediahuis reason: media and publishing is a sector a non-obvious background can stand out in, and publishers rarely syndicate their engineering roles. 13 of 19 URLs are vacancies under /vacature/<slug>-<id>.",
+   "location": "Netherlands",
+   "place": "nl"
+  },
+  {
+   "name": "Booking Experts",
+   "kind": "sitemap",
+   "url": "https://jobs.bookingexperts.com/sitemap.xml",
+   "robots": "jobs.bookingexperts.com, checked 2026-11-16: permits, and declares this sitemap. (www.bookingexperts.com also permits but its 2,179-URL sitemap carries no vacancy paths at all - blogs and marketing only.)",
+   "note": "Reached from owliejobs.com, which named it as a client employer; it is on the IND register as Booking Experts B.V. Dutch holiday-park software, Enschede. 50 real vacancies and **none in a scored family today** - which is exactly why it is here: pages.py polls the companies with nothing open so the morning one appears it is seen. NOTE its own recruitment subdomain was invisible to register_walk until 2026-11-16, because recruitment prefixes were only built on the SHORTEST slug, so 'Booking Experts' was looked up as careers.booking.com - a different company, whose 32 vacancies were briefly recorded as its own.",
+   "site": "https://jobs.bookingexperts.com/",
+   "path_contains": "/jobs/",
+   "place": "nl"
+  },
+  {
+   "name": "Glovo",
+   "kind": "sitemap",
+   "url": "https://careers.glovoapp.com/sitemap_index.xml",
+   "path_contains": "/job/",
+   "location_from_path": true,
+   "robots": "careers.glovoapp.com, checked 2026-11-25: 'User-agent: * / Disallow: /wp-admin/' with admin-ajax.php allowed back. Everything else is permitted, and it declares the sitemap index used here.",
+   "note": "boards.json had written Glovo off as unreachable, because add_board.py found no ashby/greenhouse/lever board and the assumption was SmartRecruiters. It is actually a WordPress careers site with a real sitemap: 188 vacancies under /job/, 71 of them in the searched cities (43 Barcelona, 15 Warsaw, 13 Madrid). The city is a word inside the slug - /job/backend-engineer-they-she-he-in-barcelona-jid-744... - which is why location_from_path now splits segments on '-' as well. Pointed at the INDEX rather than sitemap-job1.xml directly so a future sitemap-job2.xml is picked up; the other two children (pages, our_team) are filtered out by path_contains.",
+   "site": "https://careers.glovoapp.com/",
+   "place": "es"
+  }
+ ],
+ "_blocked": [
+  {
+   "host": "www.coolblue.nl",
+   "why": "robots.txt itself returns 403, so the policy can't be read. No permission, no fetch."
+  },
+  {
+   "host": "careers.booking.com",
+   "why": "Disallow: /api/. Use jobs.booking.com instead."
+  },
+  {
+   "host": "www.nrc.nl",
+   "why": "robots.txt explicitly reserves text-and-data-mining rights: content 'is not to be used for the purposes of text and data mining, extraction, scraping'. Checked 2026-11-13. A Disallow list alone would have permitted the vacancies path; this reservation does not."
+  },
+  {
+   "host": "www.werkenbijns.nl",
+   "why": "Disallow: / for all agents, checked 2026-11-13. Reached by following werkenbijns.nl, which is otherwise a textbook werkenbij<company>.nl recruitment domain."
+  },
+  {
+   "host": "jobs.channable.com",
+   "why": "Recruitee, on a custom domain. Its own robots.txt permits (only /v/ is disallowed) but the page identifies itself as Recruitee, which this project does not touch - reaching a forbidden vendor through a CNAME is the circumvention the rule exists to prevent. Checked 2026-11-13."
+  },
+  {
+   "host": "npo.nl",
+   "why": "Disallow: / for all agents, checked 2026-11-13."
+  },
+  {
+   "host": "jobs.studocu.com",
+   "why": "Recruitee on a custom domain, confirmed 2026-11-25. Same rule as the Channable entry below: a custom domain in front of a forbidden vendor is still forbidden."
+  },
+  {
+   "host": "www.ebayinc.com",
+   "why": "robots.txt returns 403, so the policy can't be read, 2026-11-25. No permission, no fetch - the same call as Coolblue."
+  }
+ ],
+ "_hand_check": []
+}

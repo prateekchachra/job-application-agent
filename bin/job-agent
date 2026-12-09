@@ -1,0 +1,58 @@
+#!/bin/sh
+# OPTIONAL. Starts Dossier if it isn't up, then opens Claude Code in this
+# folder with the job-hunt skill and the Dossier MCP connector available.
+#
+# Nothing under boards/ needs this: the watcher, the scoring and the resume
+# renderer are plain Python and run with no server at all. See
+# .mcp.example.json for what the connector is and what it costs to wire.
+#
+# Set DOSSIER_DIR if your checkout is not at ~/dossier.
+set -eu
+
+DOSSIER_DIR="${DOSSIER_DIR:-$HOME/dossier}"
+AGENT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+
+if curl -fsS -o /dev/null --max-time 2 http://localhost:3000/api/health 2>/dev/null ||
+   curl -fsS -o /dev/null --max-time 2 http://localhost:3000 2>/dev/null; then
+  echo "Dossier is already running on http://localhost:3000"
+else
+  echo "Starting Dossier from $DOSSIER_DIR ..."
+  if [ ! -f "$DOSSIER_DIR/.next/standalone/server.js" ]; then
+    echo "Dossier isn't built yet - build it in $DOSSIER_DIR first." >&2
+    exit 1
+  fi
+  cp "$DOSSIER_DIR/.env" "$DOSSIER_DIR/.next/standalone/" 2>/dev/null || true
+  ( cd "$DOSSIER_DIR" && HOSTNAME=127.0.0.1 PORT=3000 \
+      nohup node .next/standalone/server.js >"$DOSSIER_DIR/dossier.log" 2>&1 & \
+      echo $! > "$DOSSIER_DIR/dossier.pid" )
+  printf 'waiting for Dossier'
+  i=0
+  while [ "$i" -lt 45 ]; do
+    if curl -fsS -o /dev/null --max-time 2 http://localhost:3000 2>/dev/null; then break; fi
+    printf '.'; i=$((i+1)); sleep 1
+  done
+  echo
+  curl -fsS -o /dev/null --max-time 2 http://localhost:3000 2>/dev/null \
+    || { echo "Dossier did not come up. See $DOSSIER_DIR/dossier.log" >&2; exit 1; }
+  echo "Dossier is up on http://localhost:3000"
+fi
+
+cd "$AGENT_DIR"
+
+if command -v claude >/dev/null 2>&1; then
+  if [ "$#" -gt 0 ]; then exec claude "$@"; else exec claude /job-hunt; fi
+fi
+
+# No standalone `claude` CLI here: Claude Code runs inside the desktop app.
+cat <<EOF
+
+Dossier is ready at http://localhost:3000
+
+Next, in the Claude desktop app:
+  1. Open this folder as a session:
+       $AGENT_DIR
+  2. Run:  /job-hunt
+
+Stop Dossier afterwards with:
+  $AGENT_DIR/bin/stop-dossier
+EOF

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The morning run, WITHOUT the model. A launchd agent for macOS.
+
+  WHY THIS EXISTS, and it is the sharpest operational lesson in the repo.
+  For three consecutive days every scheduled run failed with
+
+      API Error: Can't reach the API server (ENOTFOUND)
+
+  and three days of searching were lost with nothing to show it. That is
+  api.anthropic.com, not a job board. The scheduled task's entire prompt was
+  one bash line that runs watch.py - and watch.py needs no model whatsoever.
+  So a pure-Python step was sitting behind a model session, and when the API
+  was unreachable the Python never ran.
+
+  The rule: a step that only needs Python should never depend on the model
+  being available. This agent is that rule applied to the task AROUND
+  watch.py, not just inside it.
+
+  SETUP. Edit the two absolute paths below - launchd does no shell expansion,
+  so ~ does not work and a relative path will not either - then:
+
+      sed -e "s|/ABSOLUTE/PATH/TO/REPO|$PWD|g" \
+          boards/com.example.job-watcher.plist \
+        > ~/Library/LaunchAgents/com.example.job-watcher.plist
+      launchctl load -w ~/Library/LaunchAgents/com.example.job-watcher.plist
+      launchctl print gui/$(id -u)/com.example.job-watcher     # confirm
+
+  Unload with `launchctl unload -w ~/Library/LaunchAgents/...`.
+
+  THE COPY IN ~/Library/LaunchAgents IS THE LIVE ONE. Editing the repo copy
+  changes nothing until it is copied over, and a change to anything but a
+  comment needs an unload/load to take effect.
+
+  Check /usr/bin/python3 is the interpreter you expect and that every board
+  module imports under it before trusting this, or the agent fails silently
+  on a wrong interpreter - a silent failure of the same family as the one it
+  exists to prevent.
+
+  Keep this AND a model-driven task if you have one, five minutes apart:
+  launchd guarantees the data, the model writes the narrative report. On a
+  normal morning the model task finds the state already fresh.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.example.job-watcher</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>-I</string>
+    <string>watch.py</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/ABSOLUTE/PATH/TO/REPO/boards</string>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>8</integer>
+    <key>Minute</key><integer>0</integer>
+  </dict>
+
+  <!-- Deliberately NOT run at load: loading it should not kick off an
+       hour-long fetch. The catch-up after a sleeping Mac comes from
+       StartCalendarInterval itself, which launchd fires on wake when the time
+       was missed - not from this key. -->
+  <key>RunAtLoad</key>
+  <false/>
+
+  <!-- First place to look if a morning goes quiet. -->
+  <key>StandardOutPath</key>
+  <string>/ABSOLUTE/PATH/TO/REPO/boards/state/watcher.log</string>
+  <key>StandardErrorPath</key>
+  <string>/ABSOLUTE/PATH/TO/REPO/boards/state/watcher.log</string>
+
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>

@@ -1,0 +1,289 @@
+{
+ "_comment": [
+  "What to learn next, counted from the postings the morning run already",
+  "fetched. An EXAMPLE: copy it to skills.json and edit `has`.",
+  "",
+  "It counts COMPANIES, not postings - one employer with twenty roles naming",
+  "its own product is not a market signal - and it ranks by demand among the",
+  "roles that passed scoring, since learning a language for a role the brief",
+  "filters out is wasted.",
+  "",
+  "`has` is what the CV actually evidences, and nothing else: anything in",
+  "demand that is not here is a gap. Put nothing here you could not be",
+  "questioned on. `ignore` is the pivots to skip, each with its reason, so the",
+  "same argument is not had twice. `ladders` is five concrete steps per gap.",
+  "",
+  "The regexes are word-boundaried for a reason: \"scala\" matched \"scalable\",",
+  "\"rust\" matched \"trusted\", \".net\" matched \"clickhouse.net\" and \"go\" matched",
+  "\"go-to-market\" - and two of those topped the list before being fixed."
+ ],
+ "vocabulary": {
+  "AWS": [
+   "\\baws\\b",
+   "amazon web services"
+  ],
+  "Azure": [
+   "\\bazure\\b"
+  ],
+  "GCP": [
+   "\\bgcp\\b",
+   "google cloud"
+  ],
+  "Kubernetes": [
+   "kubernetes",
+   "\\bk8s\\b"
+  ],
+  "Terraform": [
+   "terraform"
+  ],
+  "Docker": [
+   "docker"
+  ],
+  "Go": [
+   "golang",
+   "\\bgo\\b(?=\\s*(?:,|and|developer|engineer|services?|code))"
+  ],
+  "Rust": [
+   "\\brust\\b"
+  ],
+  "Java": [
+   "\\bjava\\b"
+  ],
+  "Scala": [
+   "\\bscala\\b"
+  ],
+  "C++": [
+   "c\\+\\+"
+  ],
+  "C#/.NET": [
+   "\\bc#",
+   "asp\\.net",
+   "\\.net\\s+(?:core|framework|developer)"
+  ],
+  "PHP": [
+   "\\bphp\\b"
+  ],
+  "Ruby": [
+   "\\bruby\\b"
+  ],
+  "Kafka": [
+   "kafka"
+  ],
+  "Spark": [
+   "\\bspark\\b",
+   "pyspark"
+  ],
+  "Airflow": [
+   "airflow"
+  ],
+  "dbt": [
+   "\\bdbt\\b"
+  ],
+  "Snowflake": [
+   "snowflake"
+  ],
+  "Databricks": [
+   "databricks"
+  ],
+  "ClickHouse": [
+   "clickhouse"
+  ],
+  "Redis": [
+   "\\bredis\\b"
+  ],
+  "Elasticsearch": [
+   "elasticsearch",
+   "opensearch"
+  ],
+  "gRPC": [
+   "\\bgrpc\\b"
+  ],
+  "Microservices": [
+   "microservice"
+  ],
+  "RAG": [
+   "\\brag\\b",
+   "retrieval.augmented"
+  ],
+  "LangChain/LangGraph": [
+   "langchain",
+   "langgraph"
+  ],
+  "Vector DBs": [
+   "vector database",
+   "vector db",
+   "pinecone",
+   "qdrant",
+   "\\bfaiss\\b"
+  ],
+  "PyTorch": [
+   "pytorch"
+  ],
+  "TensorFlow": [
+   "tensorflow"
+  ],
+  "MLOps/evals": [
+   "\\bmlops\\b",
+   "model serving",
+   "\\bevals?\\b",
+   "experiment tracking"
+  ],
+  "OpenTelemetry": [
+   "opentelemetry",
+   "\\botel\\b"
+  ],
+  "WASM": [
+   "\\bwasm\\b",
+   "webassembly"
+  ],
+  "Vue": [
+   "\\bvue\\b"
+  ],
+  "Angular": [
+   "angular"
+  ],
+  "Svelte": [
+   "svelte"
+  ],
+  "Tailwind": [
+   "tailwind"
+  ],
+  "tRPC": [
+   "\\btrpc\\b"
+  ],
+  "WebRTC": [
+   "webrtc"
+  ],
+  "Three.js/WebGL": [
+   "three\\.js",
+   "webgl"
+  ],
+  "Accessibility": [
+   "accessibility",
+   "wcag",
+   "\\ba11y\\b"
+  ],
+  "Dutch language": [
+   "dutch(?:\\s+language)?\\s*(?:is|skills|speaking|required|proficiency)",
+   "\\bnederlands\\b"
+  ],
+  "Python": [
+   "\\bpython\\b"
+  ],
+  "TypeScript": [
+   "typescript"
+  ],
+  "React": [
+   "\\breact\\b"
+  ],
+  "React Native": [
+   "react native"
+  ],
+  "Node.js": [
+   "node\\.js",
+   "nodejs"
+  ],
+  "GraphQL": [
+   "graphql"
+  ],
+  "PostgreSQL": [
+   "postgres"
+  ],
+  "CI/CD": [
+   "ci/cd"
+  ],
+  "LLM/agents": [
+   "\\bllm\\b",
+   "agentic",
+   "\\bagents?\\b",
+   "tool use",
+   "\\bmcp\\b"
+  ],
+  "Observability": [
+   "observability"
+  ],
+  "Swift/iOS": [
+   "\\bswift\\b",
+   "\\bios\\b"
+  ],
+  "Kotlin": [
+   "kotlin"
+  ],
+  "Android": [
+   "android"
+  ]
+ },
+ "_vocabulary_note": "Word-boundaried on purpose. Without \\b, 'scala' matches 'scalable', 'rust' matches 'trusted', '.net' matches 'clickhouse.net' and 'go' matches 'go-to-market'. All four were real false positives on 2026-11-10, and they put Scala and C# at the top of the list.",
+ "has": [
+  "TypeScript",
+  "React",
+  "Node.js",
+  "PostgreSQL",
+  "CI/CD"
+ ],
+ "_has_note": "EDIT THIS. It is the one field that is genuinely about you: everything in `vocabulary` that is not here is reported as a gap, so an over-generous list hides the gaps and an honest one is the whole value of the module.",
+ "ignore": {
+  "Java": "a language pivot, and the brief filters Java titles out anyway",
+  "Scala": "a language pivot; it only ranked high through a regex bug",
+  "C++": "a language pivot; the C++ roles here are trading and database internals"
+ },
+ "ladders": {
+  "Kubernetes": [
+   "Install kind (`brew install kind kubectl`) and bring up a one-node cluster. Stop when `kubectl get nodes` answers. ~20 min.",
+   "Write a Deployment and a Service for the CueSync backend's Docker image. Get `kubectl port-forward` serving it on localhost. ~40 min.",
+   "Break it on purpose: scale to 3 replicas, kill a pod, watch it come back. Read `kubectl describe pod` until the events make sense. ~30 min.",
+   "Add a ConfigMap and a Secret, and move the backend's env vars into them. This is the bit interviewers actually probe. ~30 min.",
+   "Write the README section: what a Deployment, Service, ConfigMap and Secret each are, in your own words, with the YAML you wrote. That paragraph is the CV line. ~30 min."
+  ],
+  "AWS": [
+   "You know GCP, so learn the map, not the concepts: write out GCS→S3, Cloud Run→ECS/Fargate, Cloud SQL→RDS, Pub/Sub→SNS+SQS, IAM→IAM. ~20 min.",
+   "Open an AWS free-tier account and put a static build of your portfolio in S3 behind CloudFront. ~45 min.",
+   "Deploy one container to ECS Fargate - the CueSync API will do. Note what the task definition made you decide. ~45 min.",
+   "Give it an RDS Postgres instance and connect from the container using a security group, not a public IP. Security groups are the thing people get wrong. ~40 min.",
+   "Write the IAM policy that lets that task read one S3 bucket and nothing else. Least privilege, by hand, once. ~30 min."
+  ],
+  "Go": [
+   "Do the Tour of Go up to methods and interfaces. Don't skip the exercises. ~45 min.",
+   "Rewrite one endpoint of the CueSync backend in Go with net/http. No framework. ~45 min.",
+   "Add table-driven tests for it - that idiom is what Go interviews look for. ~30 min.",
+   "Make it concurrent: fan out three calls with goroutines and a WaitGroup, collect through a channel. ~40 min.",
+   "Put it in a scratch Docker image (`FROM scratch`, static binary) and note the image size next to your Node one. That comparison is the story you tell. ~30 min."
+  ],
+  "Terraform": [
+   "Read the first two pages of the docs, then `terraform init/plan/apply` one S3 bucket. ~25 min.",
+   "Add a variable and an output, and apply twice to see that nothing changes. Idempotence is the whole idea. ~30 min.",
+   "Import something you made by hand into state, then let Terraform manage it. This is the real-world task. ~40 min.",
+   "Split it into a module with inputs and outputs, and call it twice for dev and prod. ~40 min.",
+   "Break state on purpose: delete a resource in the console, run plan, read the diff. Say out loud what state is. ~30 min."
+  ],
+  "MLOps/evals": [
+   "You already wrote 22 offline agent tests for CueSync. Write down why each one exists - that is an eval suite, and you have one. ~25 min.",
+   "Add a scored eval: a fixed set of inputs, an expected shape, and a pass rate printed as a number. ~45 min.",
+   "Wire it into GitHub Actions so the pass rate appears on every PR. You've done Actions before; this is a new job in the same file. ~40 min.",
+   "Add a regression gate: fail the build if the pass rate drops more than 5 points. ~30 min.",
+   "Read Langfuse's docs on tracing and scores, and name which of your own tests would be a 'score' there. ClickHouse own Langfuse and are hiring for it. ~30 min."
+  ],
+  "OpenTelemetry": [
+   "You set up Datadog tracing at AILY, so start from what you know: read the OTel spec's span/trace/attribute definitions and map them onto what Datadog called things. ~30 min.",
+   "Instrument the CueSync API by hand with @opentelemetry/sdk-node and export to the console. ~45 min.",
+   "Add one custom span around the LLM call, with the model and token count as attributes. ~35 min.",
+   "Run Jaeger in Docker and point the exporter at it. Look at your own waterfall. ~35 min.",
+   "Write the paragraph comparing vendor instrumentation with OTel, and what you'd pick for a small team. That's the interview answer. ~30 min."
+  ],
+  "Kafka": [
+   "Read the docs' intro: topic, partition, offset, consumer group. Four words, draw them. ~25 min.",
+   "Run Redpanda in Docker (Kafka API, one container) and produce/consume from the CLI. ~35 min.",
+   "Write a Node producer and consumer with kafkajs that moves CueSync's submission events. ~45 min.",
+   "Give the consumer a group, run two instances, and watch partitions get assigned. Then kill one. ~40 min.",
+   "Explain in writing when you'd reach for this over Postgres and a queue table - the honest answer is 'rarely, and here's when'. ~30 min."
+  ]
+ },
+ "_ladders_note": "Five steps, each 20-45 minutes, each ending in something showable. They are written to lean on projects you have already built, because a CV line needs a thing attached to it, and because starting from your own code is faster than starting from a tutorial.",
+ "generic_ladder": [
+  "Read the official docs' own introduction. Not a tutorial, not a video - the docs. ~25 min.",
+  "Get the smallest possible thing running locally. ~40 min.",
+  "Wire it into one repo you already own, however crudely. ~45 min.",
+  "Write a test or a check that proves it works, and make it fail once. ~35 min.",
+  "Write the paragraph you'd say in an interview, with the code you wrote as the evidence. ~30 min."
+ ]
+}

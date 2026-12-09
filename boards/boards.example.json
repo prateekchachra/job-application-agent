@@ -1,0 +1,1023 @@
+{
+ "_comment": [
+  "An EXAMPLE config. Copy it to boards.json and edit; the real file is",
+  "gitignored, and every module falls back to this one when it is absent",
+  "(see configs.py), so a fresh clone runs without any setup at all.",
+  "",
+  "`boards` is the search space, and it is a hand-kept list for a reason:",
+  "none of Ashby, Greenhouse or Lever offers a cross-company search through",
+  "its API. A search engine does - `site:jobs.lever.co fullstack barcelona`",
+  "finds companies this list is missing - so the loop that works is: search",
+  "by hand, add the board with `add_board.py <slug> --add`, and the morning",
+  "run covers it every day from then on. One search buys permanent coverage.",
+  "",
+  "`match.places` is the geography, keyed by country, with `cities` inside.",
+  "A city and a country are different tiers: every place's cities are tried",
+  "before any place's region, so a posting offering both Amsterdam and Spain",
+  "is an Amsterdam role. `needs_sponsor` gates a place on the IND register -",
+  "true only for the Netherlands, since that register is a Dutch list and a",
+  "German or Polish company's absence from it means nothing. A place the",
+  "config does not recognise is ASSUMED to need sponsorship, so a new one is",
+  "never quietly let through.",
+  "",
+  "`score` is 6 points: at most 2 for location and 4 for role fit. The",
+  "keywords live here; the prose brief lives in config.yaml."
+ ],
+ "boards": [
+  {
+   "provider": "ashby",
+   "slug": "alan",
+   "name": "Alan",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "amenitiz",
+   "name": "Amenitiz",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "ashby",
+   "slug": "bitvavo",
+   "name": "Bitvavo",
+   "hq_is_amsterdam": true
+  },
+  {
+   "provider": "ashby",
+   "slug": "bynder",
+   "name": "Bynder",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "clickhouse",
+   "name": "ClickHouse",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "cohere",
+   "name": "Cohere",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "crisp",
+   "name": "Crisp",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "datasnipper",
+   "name": "DataSnipper",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "decagon",
+   "name": "Decagon",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "deepl",
+   "name": "DeepL",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "docplanner",
+   "name": "DocPlanner",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "ashby",
+   "slug": "elevenlabs",
+   "name": "ElevenLabs",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "linear",
+   "name": "Linear",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "manychat",
+   "name": "Manychat",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "ashby",
+   "slug": "miro",
+   "name": "Miro",
+   "hq_is_amsterdam": false,
+   "sponsor_name": "RealtimeBoard"
+  },
+  {
+   "provider": "ashby",
+   "slug": "mollie",
+   "name": "Mollie",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "notion",
+   "name": "Notion",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "oyster",
+   "name": "Oyster",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "perplexity",
+   "name": "Perplexity",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "pillar-srl",
+   "name": "Pillar-srl",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "ashby",
+   "slug": "preply",
+   "name": "Preply",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "ashby",
+   "slug": "prosper-ai",
+   "name": "Prosper-ai",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "qonto",
+   "name": "Qonto",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "sierra",
+   "name": "Sierra",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "snyk",
+   "name": "Snyk",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "supabase",
+   "name": "Supabase",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "ashby",
+   "slug": "trainline",
+   "name": "Trainline",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "ashby",
+   "slug": "weaviate",
+   "name": "Weaviate",
+   "hq_is_amsterdam": true
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "adyen",
+   "name": "Adyen",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "bitpanda",
+   "name": "Bitpanda",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "cabify",
+   "name": "Cabify",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "catawiki",
+   "name": "Catawiki",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "databricks",
+   "name": "Databricks",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "datadog",
+   "name": "Datadog",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "dataikujobs",
+   "name": "Dataikujobs",
+   "hq_is_amsterdam": true,
+   "hq_place": "es"
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "dept",
+   "name": "DEPT",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "doitintl",
+   "name": "Doitintl",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "elastic",
+   "name": "Elastic",
+   "hq_is_amsterdam": false,
+   "sponsor_name": "elasticsearch B.V."
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "feverup",
+   "name": "Fever",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "figma",
+   "name": "Figma",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "flowtraders",
+   "name": "Flow Traders",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "fourthline",
+   "name": "Fourthline",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "gitlab",
+   "name": "GitLab",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "hellofresh",
+   "name": "HelloFresh",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "imc",
+   "name": "IMC",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "n26",
+   "name": "N26",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "optiver",
+   "name": "Optiver",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "socialpoint",
+   "name": "Social Point",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "stripe",
+   "name": "Stripe",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "topsort",
+   "name": "Topsort",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "typeform",
+   "name": "Typeform",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "vercel",
+   "name": "Vercel",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "veriff",
+   "name": "Veriff",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "wallapop",
+   "name": "Wallapop",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "wizeline",
+   "name": "Wizeline",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "workatbackbase",
+   "name": "Workatbackbase",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "greenhouse",
+   "slug": "workwize",
+   "name": "Workwize",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "lever",
+   "slug": "Coda",
+   "name": "Coda",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "lever",
+   "slug": "infinit",
+   "name": "Infinit",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "lever",
+   "slug": "insify",
+   "name": "Insify",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "lever",
+   "slug": "jobandtalent",
+   "name": "Jobandtalent",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "lever",
+   "slug": "lodgify",
+   "name": "Lodgify",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "lever",
+   "slug": "netlight",
+   "name": "Netlight",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "lever",
+   "slug": "protolabs",
+   "name": "Protolabs",
+   "hq_is_amsterdam": false
+  },
+  {
+   "provider": "lever",
+   "slug": "rover",
+   "name": "Rover",
+   "hq_is_amsterdam": false,
+   "hq_place": "es"
+  },
+  {
+   "provider": "lever",
+   "slug": "spotify",
+   "name": "Spotify",
+   "hq_is_amsterdam": false
+  }
+ ],
+ "match": {
+  "title_any": [
+   "engineer",
+   "developer",
+   "programmer",
+   "swe",
+   "software",
+   "architect",
+   "tech lead",
+   "technical lead",
+   "mobile",
+   "frontend",
+   "front-end",
+   "backend",
+   "back-end",
+   "full stack",
+   "full-stack",
+   "ios",
+   "android",
+   "react native",
+   "platform",
+   "infrastructure",
+   "audio",
+   "dsp"
+  ],
+  "title_none": [
+   "sales",
+   "account executive",
+   "account manager",
+   "recruiter",
+   "recruiting",
+   "marketing",
+   "warehouse",
+   "bezorger",
+   "medewerker",
+   "customer service",
+   "customer support",
+   "finance",
+   "accountant",
+   "legal",
+   "counsel",
+   "compliance",
+   "people partner",
+   "office manager",
+   "intern",
+   "designer",
+   "product manager",
+   "solutions engineer",
+   "sales engineer",
+   "support engineer",
+   "customer engineer",
+   "solution engineer",
+   "partner engineer",
+   "implementation",
+   "salesforce",
+   "crm",
+   "workday",
+   "netsuite",
+   "sap",
+   "solutions architect",
+   "curriculum",
+   "devrel",
+   "developer relations",
+   "developer advocate",
+   "technical writer",
+   "community",
+   "solution architect",
+   "people technology",
+   "supply chain",
+   "business developer",
+   "business development",
+   "seo",
+   "test job",
+   "dummy",
+   "power system",
+   "power systems",
+   "electrical engineer",
+   "mechanical engineer",
+   "civil engineer",
+   "chemical engineer",
+   "process engineer",
+   "process integration",
+   "manufacturing engineer",
+   "production engineer",
+   "industrial engineer",
+   "structural engineer",
+   "thermal engineer",
+   "mechatronics",
+   "pcba",
+   "receiver engineer",
+   "phd"
+  ],
+  "title_rescue": [
+   "forward deployed",
+   "forward-deployed",
+   "forward deploy",
+   "ai engineer",
+   "ai solutions engineer"
+  ],
+  "location_any": [
+   "amsterdam",
+   "netherlands",
+   "nederland",
+   " nl",
+   "benelux"
+  ],
+  "_places_comment": [
+   "Ranked. Edit this and the score tables below TOGETHER: a city needs a row",
+   "in match.places.cities, score.city_points, score.city_rank AND",
+   "match.city_labels, or it either scores nothing or shows up twice under two",
+   "spellings. `setup.py` writes all four for you."
+  ],
+  "places": {
+   "nl": {
+    "label": "Amsterdam",
+    "region_label": "NL-wide",
+    "cities": [
+     "amsterdam"
+    ],
+    "region": [
+     "netherlands",
+     "nederland",
+     " nl",
+     "benelux"
+    ],
+    "needs_sponsor": true
+   },
+   "es": {
+    "label": "Barcelona/Madrid",
+    "region_label": "Spain",
+    "cities": [
+     "barcelona",
+     "madrid"
+    ],
+    "region": [
+     "spain",
+     "espana",
+     "españa",
+     "catalonia",
+     "catalunya",
+     "cataluña"
+    ],
+    "needs_sponsor": false
+   },
+   "pl": {
+    "label": "Warsaw",
+    "region_label": "Warsaw",
+    "cities": [
+     "warsaw",
+     "warszawa"
+    ],
+    "region": [],
+    "needs_sponsor": false,
+    "sponsor_note": "The IND register is a Dutch list and cannot speak for this country, so a company's absence from it says nothing. A permit may well be needed; the report says 'unverified' rather than 'not needed', and the question belongs on the draft.",
+    "cities_only": true
+   },
+   "de": {
+    "label": "Munich",
+    "region_label": "Munich",
+    "cities": [
+     "munich",
+     "münchen",
+     "muenchen"
+    ],
+    "region": [],
+    "needs_sponsor": false,
+    "sponsor_note": "The IND register is a Dutch list and cannot speak for this country, so a company's absence from it says nothing. A permit may well be needed; the report says 'unverified' rather than 'not needed', and the question belongs on the draft.",
+    "cities_only": true
+   },
+   "se": {
+    "label": "Stockholm",
+    "region_label": "Stockholm",
+    "cities": [
+     "stockholm"
+    ],
+    "region": [],
+    "needs_sponsor": false,
+    "sponsor_note": "The IND register is a Dutch list and cannot speak for this country, so a company's absence from it says nothing. A permit may well be needed; the report says 'unverified' rather than 'not needed', and the question belongs on the draft.",
+    "cities_only": true
+   },
+   "dk": {
+    "label": "Copenhagen",
+    "region_label": "Copenhagen",
+    "cities": [
+     "copenhagen",
+     "københavn",
+     "kobenhavn"
+    ],
+    "region": [],
+    "needs_sponsor": false,
+    "sponsor_note": "The IND register is a Dutch list and cannot speak for this country, so a company's absence from it says nothing. A permit may well be needed; the report says 'unverified' rather than 'not needed', and the question belongs on the draft.",
+    "cities_only": true
+   },
+   "no": {
+    "label": "Oslo",
+    "region_label": "Oslo",
+    "cities": [
+     "oslo"
+    ],
+    "region": [],
+    "needs_sponsor": false,
+    "sponsor_note": "The IND register is a Dutch list and cannot speak for this country, so a company's absence from it says nothing. A permit may well be needed; the report says 'unverified' rather than 'not needed', and the question belongs on the draft.",
+    "cities_only": true
+   },
+   "fi": {
+    "label": "Helsinki",
+    "region_label": "Helsinki",
+    "cities": [
+     "helsinki"
+    ],
+    "region": [],
+    "needs_sponsor": false,
+    "sponsor_note": "The IND register is a Dutch list and cannot speak for this country, so a company's absence from it says nothing. A permit may well be needed; the report says 'unverified' rather than 'not needed', and the question belongs on the draft.",
+    "cities_only": true
+   },
+   "ee": {
+    "label": "Tallinn",
+    "region_label": "Tallinn",
+    "cities": [
+     "tallinn"
+    ],
+    "region": [],
+    "needs_sponsor": false,
+    "sponsor_note": "The IND register is a Dutch list and cannot speak for this country, so a company's absence from it says nothing. A permit may well be needed; the report says 'unverified' rather than 'not needed', and the question belongs on the draft.",
+    "cities_only": true
+   }
+  },
+  "city_labels": {
+   "warszawa": "Warsaw",
+   "münchen": "Munich",
+   "muenchen": "Munich",
+   "københavn": "Copenhagen",
+   "kobenhavn": "Copenhagen"
+  }
+ },
+ "score": {
+  "_comment": [
+   "Role fit is 4 points: one of the families below scores 4, a plain software",
+   "role 2, and an off_stack, too_junior or management title 0. The families",
+   "here are an example - they are whatever the CV actually evidences, and",
+   "there is no point scoring a family you cannot write a resume for.",
+   "",
+   "`off_stack` is for scoring TITLES, never for judging whether someone",
+   "qualifies. A posting that lists Java among nine must-haves is a different",
+   "thing from a Java role, and this list cannot tell them apart - that is the",
+   "reader's job at drafting time.",
+   "",
+   "`ruled_out` maps a company key (lower-cased, punctuation stripped, matched",
+   "as a SUBSTRING) to the reason, and blocks every posting from it. Keep it",
+   "empty unless you mean it, and never infer an entry from a rejection: a",
+   "rejection ends a role, not a relationship."
+  ],
+  "families": {
+   "mobile": [
+    "react native",
+    "ios",
+    "android",
+    "mobile",
+    "swift",
+    "kotlin",
+    "expo",
+    "flutter"
+   ],
+   "frontend_fullstack": [
+    "frontend",
+    "front-end",
+    "front end",
+    "full stack",
+    "full-stack",
+    "fullstack",
+    "web engineer",
+    "web developer",
+    "react",
+    "typescript",
+    "javascript",
+    "node",
+    "next.js",
+    "ui engineer",
+    "product engineer",
+    "application engineer"
+   ],
+   "ai": [
+    "ai engineer",
+    "ai engineering",
+    "ai/ml engineer",
+    "ai ml engineer",
+    "machine learning engineer",
+    "ml engineer",
+    "llm engineer",
+    "llm",
+    "genai",
+    "gen ai",
+    "generative ai",
+    "applied ai",
+    "applied scientist ai",
+    "agent engineer",
+    "agentic engineer",
+    "ai software engineer",
+    "ai developer",
+    "ai platform engineer",
+    "ai product engineer",
+    "ai automation",
+    "ai solutions engineer"
+   ],
+   "forward_deployed": [
+    "forward deployed",
+    "forward-deployed",
+    "forward deploy"
+   ]
+  },
+  "preferred_families": [
+   "mobile",
+   "frontend_fullstack",
+   "ai",
+   "forward_deployed"
+  ],
+  "off_stack": [
+   "java",
+   "hibernate",
+   "spring boot",
+   "c++",
+   "golang",
+   " go ",
+   "rust",
+   "scala",
+   "security",
+   "secops",
+   "site reliability",
+   "sre",
+   "storage",
+   "database",
+   "devops",
+   "data engineer",
+   "data platform",
+   "data quality",
+   "analytics engineer",
+   "observability",
+   "network",
+   "firmware",
+   "embedded",
+   "naval",
+   "marine",
+   "mechanical",
+   "electrical",
+   "structural",
+   "hardware",
+   "salesforce",
+   "aem",
+   "machine learning",
+   "ml engineer",
+   "research engineer",
+   "quantitative",
+   "low latency",
+   "trading systems",
+   "infrastructure",
+   "cloud engineer",
+   "performance engineer",
+   "identity",
+   "authorization",
+   "incident response",
+   "it engineer",
+   "reliability",
+   "project engineer",
+   "value engineer",
+   "account lead",
+   "php",
+   "oracle",
+   "microsoft 365",
+   "sharepoint",
+   "proserve",
+   "system architect",
+   "systems engineer",
+   "naval architect",
+   "quality engineer",
+   "regulatory",
+   "planning engineer",
+   "safety",
+   "additive",
+   "manufacturing",
+   "metrology",
+   "pega",
+   "teamcenter",
+   "ruby",
+   "field application engineer",
+   "technical application engineer",
+   "am application engineer"
+  ],
+  "too_junior": [
+   "intern",
+   "internship",
+   "graduate",
+   "new grad",
+   "early careers",
+   "junior",
+   "working student",
+   "trainee",
+   "apprentice",
+   "stage",
+   "stagiair",
+   "stagiaire",
+   "werkstudent",
+   "afstudeer",
+   "afstudeerstage",
+   "starter",
+   "apprenticeship",
+   "traineeship"
+  ],
+  "management": [
+   "engineering manager",
+   "director",
+   "head of",
+   "vp ",
+   "chief",
+   "tech lead manager",
+   "people manager",
+   "manager"
+  ],
+  "backend_weighted": [
+   "backend heavy",
+   "back end heavy",
+   "backend-heavy",
+   "mostly backend",
+   "primarily backend",
+   "focus on backend development",
+   "mainly backend",
+   "majority of your time on the backend",
+   "backend focused",
+   "weighted towards the backend",
+   "backend first",
+   "back-end heavy",
+   "back-end-heavy"
+  ],
+  "native_only": [
+   "ios engineer",
+   "ios developer",
+   "android engineer",
+   "android developer",
+   "native ios",
+   "native android",
+   "swiftui",
+   "swift ui",
+   "uikit",
+   "objective-c",
+   "objective c",
+   "jetpack compose",
+   "android sdk",
+   "swift developer",
+   "kotlin developer",
+   "ios sdk"
+  ],
+  "_native_platforms_comment": "Bare platform names, matched on the TITLE only. native_only above is a list of phrasings, which misses any title that trails the platform after the noun: \"Senior AI Applied Engineer Android\" does not contain \"android engineer\", and a row that arrives from a sitemap has an empty body, so nothing rescues or catches it. Only ios and android belong here - swift and kotlin are languages used off mobile too, and \"Backend Engineer (Kotlin)\" must not be skipped as a native app role.",
+  "native_platforms": [
+   "ios",
+   "android"
+  ],
+  "cross_platform": [
+   "react native",
+   "react-native",
+   "expo",
+   "cross-platform",
+   "cross platform",
+   "crossplatform",
+   "brownfield",
+   "hybrid app",
+   "turbomodule",
+   "turbo module",
+   "existing native app",
+   "native modules",
+   "native module"
+  ],
+  "seniority_bonus": [
+   "senior",
+   "staff",
+   "principal",
+   "lead"
+  ],
+  "require_sponsor": "always",
+  "queries": [
+   "full stack",
+   "react native",
+   "senior frontend",
+   "senior fullstack",
+   "ai engineer",
+   "senior ai engineer",
+   "forward deployed engineer"
+  ],
+  "place_points": {
+   "nl": {
+    "city": 2,
+    "hq": 2,
+    "country": 2,
+    "eu_option": 1
+   },
+   "es": {
+    "city": 2,
+    "hq": 2,
+    "country": 2,
+    "eu_option": 1
+   },
+   "pl": {
+    "city": 1,
+    "hq": 1,
+    "country": 1,
+    "eu_option": 1
+   },
+   "de": {
+    "city": 1,
+    "hq": 1,
+    "country": 1,
+    "eu_option": 1
+   },
+   "se": {
+    "city": 1,
+    "hq": 1,
+    "country": 1,
+    "eu_option": 1
+   },
+   "dk": {
+    "city": 1,
+    "hq": 1,
+    "country": 1,
+    "eu_option": 1
+   },
+   "no": {
+    "city": 1,
+    "hq": 1,
+    "country": 1,
+    "eu_option": 1
+   },
+   "fi": {
+    "city": 1,
+    "hq": 1,
+    "country": 1,
+    "eu_option": 1
+   },
+   "ee": {
+    "city": 1,
+    "hq": 1,
+    "country": 1,
+    "eu_option": 1
+   }
+  },
+  "city_points": {
+   "amsterdam": 2,
+   "barcelona": 2,
+   "madrid": 2,
+   "warsaw": 1,
+   "warszawa": 1,
+   "munich": 1,
+   "münchen": 1,
+   "muenchen": 1,
+   "stockholm": 1,
+   "copenhagen": 1,
+   "københavn": 1,
+   "kobenhavn": 1,
+   "oslo": 1,
+   "helsinki": 1,
+   "tallinn": 1
+  },
+  "city_rank": [
+   "amsterdam",
+   "barcelona",
+   "madrid",
+   "warsaw",
+   "warszawa",
+   "munich",
+   "münchen",
+   "muenchen",
+   "stockholm",
+   "copenhagen",
+   "københavn",
+   "kobenhavn",
+   "oslo",
+   "helsinki",
+   "tallinn"
+  ],
+  "ruled_out": {}
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "_comment": [
+    "OPTIONAL. Copy to .mcp.json to wire a local MCP server into Claude Code.",
+    "",
+    "Dossier (github.com/AienTech/dossier) is a self-hosted job-search app that",
+    "holds a profile and application records and exposes them over MCP, so a",
+    "model can read the profile and save a drafted application as a Draft.",
+    "Nothing in boards/ needs it: the watcher, the scoring and the resume",
+    "renderer are plain Python and run with no server at all. It is a place to",
+    "put applications, not a dependency.",
+    "",
+    "Two things worth knowing before wiring it, both learned the hard way.",
+    "",
+    "1. The desktop app's /mcp builds a valid authUrl and then opens no browser",
+    "   tab, so consent cannot be given there. Grant it from the CLI instead:",
+    "     claude mcp add --transport http dossier http://localhost:3000/api/mcp",
+    "     claude   ->   /mcp   ->   approve",
+    "   The grant lands in the machine-wide store, so a NEWLY STARTED session",
+    "   comes up connected while one that was already running keeps a stale",
+    "   needs_auth for good. Start a fresh session rather than repairing one.",
+    "",
+    "2. The connector authenticates with its own token, not the browser",
+    "   cookie. So a model's writes can keep succeeding against the very same",
+    "   database minutes after a profile edit in the browser has silently",
+    "   stopped working because the cookie expired. Two auth paths, one",
+    "   database: never read 'the MCP tools work' as 'I am signed in'.",
+    "",
+    "A connector failure is not a blocker for anything else here."
+  ],
+  "mcpServers": {
+    "dossier": {
+      "type": "http",
+      "url": "http://localhost:3000/api/mcp"
+    }
+  }
+}

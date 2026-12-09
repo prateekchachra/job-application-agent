@@ -1,0 +1,46 @@
+{
+ "company": "Example",
+ "_role": "AN EXAMPLE role file, rendering against facts.example.json. Copy it, name it after the company, and change the six tailoring levers: headline, summary, which employers appear, which bullets appear under each, the extra sections, and the skills grouping. Nothing else is yours to change - names, titles, dates and every number come from the fact inventory, and render.py fails rather than letting a role file invent one.",
+ "headline": "Senior Full Stack Engineer | TypeScript · React · Node · LLM Agents",
+ "summary": "Senior engineer with 10+ years building product software, most recently on the customer-facing side of an analytics platform. Comfortable owning a feature from the API to the component library, and has shipped an LLM agent with an evaluation suite gating every prompt change. Based in Lisbon.",
+ "experience": [
+  {
+   "employer": "northwind",
+   "title": "Senior Full Stack Engineer",
+   "bullets": ["nw_platform", "nw_design_system", "nw_agents", "nw_api"]
+  },
+  {
+   "employer": "contoso",
+   "bullets": ["cs_mobile", "cs_ci"]
+  },
+  {
+   "employer": "fabrikam",
+   "bullets": ["fb_app"]
+  },
+  {
+   "employer": "earlier",
+   "bullets": []
+  }
+ ],
+ "sections": [
+  {
+   "heading": "Projects",
+   "bullets": ["oss_library", "side_project"]
+  }
+ ],
+ "skills": [
+  {
+   "label": "Languages & frameworks",
+   "text": "TypeScript, JavaScript, React, React Native, Node.js, Python"
+  },
+  {
+   "label": "Platform",
+   "text": "PostgreSQL, REST and GraphQL APIs, CI/CD, Docker"
+  },
+  {
+   "label": "AI",
+   "text": "LLM agents with tool calling, offline evaluation suites, retrieval"
+  }
+ ],
+ "font_pt": 9.5
+}

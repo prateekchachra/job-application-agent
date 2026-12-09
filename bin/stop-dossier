@@ -1,0 +1,9 @@
+#!/bin/sh
+# Stops the Dossier server started by bin/job-agent.
+set -eu
+DOSSIER_DIR="${DOSSIER_DIR:-$HOME/dossier}"
+if [ -f "$DOSSIER_DIR/dossier.pid" ] && kill "$(cat "$DOSSIER_DIR/dossier.pid")" 2>/dev/null; then
+  rm -f "$DOSSIER_DIR/dossier.pid"; echo "Dossier stopped."
+else
+  echo "No Dossier process of ours is running."
+fi

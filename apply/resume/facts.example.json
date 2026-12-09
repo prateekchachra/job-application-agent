@@ -1,0 +1,106 @@
+{
+ "_note": "THE FACT INVENTORY, and the point of the whole module: nothing may appear on a rendered resume that is not in here. render.py resolves every bullet by id and fails on an id it does not hold, and it reports every number in the finished page that is not in allowed_numbers. So 'only facts from the CV' becomes a check rather than a hope. This is an EXAMPLE with invented history - copy it to facts.json, which is gitignored, and type your own. The six things a role file may tailor are the headline, the summary, which employers appear, which bullets appear under each, the extra sections, and the skills grouping. Everything else - names, titles, dates, every number - is fixed here and a role file cannot override it.",
+ "identity": {
+  "name": "Ada Lovelace",
+  "contact": "Lisbon, Portugal | +351 000 000 000 | ada@example.com",
+  "links": [
+   {
+    "label": "Portfolio",
+    "url": "https://example.dev"
+   },
+   {
+    "label": "GitHub",
+    "url": "https://github.com/example"
+   },
+   {
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/in/example"
+   }
+  ],
+  "education": "BSc Computer Science, Example University, 2014",
+  "languages": "English (native), Portuguese (B1)"
+ },
+ "employers": {
+  "independent": {
+   "title": "Independent Software Projects",
+   "org": "",
+   "place": "Lisbon",
+   "dates": "Feb 2026 – Present"
+  },
+  "northwind": {
+   "title": "Senior Software Engineer (Full Stack)",
+   "org": "Northwind Analytics",
+   "place": "Lisbon",
+   "dates": "Jan 2023 – Jan 2026 (3 yrs)"
+  },
+  "contoso": {
+   "title": "Full Stack Engineer",
+   "org": "Contoso",
+   "place": "Remote",
+   "dates": "Mar 2020 – Dec 2022"
+  },
+  "fabrikam": {
+   "title": "Mobile Engineer",
+   "org": "Fabrikam",
+   "place": "Porto",
+   "dates": "Jul 2017 – Feb 2020"
+  },
+  "earlier": {
+   "title": "Earlier experience",
+   "org": "",
+   "place": "",
+   "dates": "2014 – 2017"
+  }
+ },
+ "title_variants": {
+  "northwind": [
+   "Senior Software Engineer (Full Stack)",
+   "Senior Full Stack Engineer"
+  ],
+  "_note": "The ONLY titles a role file may use for an employer. A title is a fact, so tailoring may pick between wordings the employer actually used and may not invent a better-sounding one. An absent employer falls back to its single title above."
+ },
+ "bullets": {
+  "nw_platform": "Rebuilt the customer-facing dashboard in React and TypeScript, cutting first paint from 4s to under 1s for the 20 largest accounts.",
+  "nw_design_system": "Authored the shared component library, 24 components with visual tests, adopted by 3 product teams.",
+  "nw_agents": "Shipped an LLM agent that answers questions over the product's own data, with 18 offline evaluation cases gating every prompt change.",
+  "nw_api": "Designed the public REST API and its TypeScript client, used by 40 integration partners.",
+  "cs_mobile": "Built the React Native app from scratch to 50k monthly users, sharing 90% of code between iOS and Android.",
+  "cs_native": "Wrote the native modules the app needed: Swift on iOS and Kotlin on Android, behind one TypeScript interface.",
+  "cs_ci": "Set up the release pipeline, taking a manual two-day release to a 30-minute automated one.",
+  "fb_app": "Owned the Android app's checkout flow through 4 major versions.",
+  "fb_perf": "Cut crash-free sessions from 97% to 99.8% by rewriting the image cache.",
+  "oss_library": "example-charts (author): open-source charting library, about 400 downloads a month.",
+  "side_project": "Weeknight project: a self-hosted read-later app, React Native and Postgres, running for 2 years.",
+  "_note": "One fact per bullet, each with an id a role file cites. Keep a short variant beside a long one where a dense page needs it; the role file chooses."
+ },
+ "allowed_numbers": [
+  "000",
+  "1",
+  "10",
+  "10+",
+  "14",
+  "17",
+  "18",
+  "1s",
+  "2",
+  "20",
+  "2014",
+  "2017",
+  "2020",
+  "2022",
+  "2023",
+  "2026",
+  "24",
+  "3",
+  "30",
+  "351",
+  "4",
+  "40",
+  "400",
+  "4s",
+  "50k",
+  "90",
+  "97",
+  "99.8"
+ ]
+}

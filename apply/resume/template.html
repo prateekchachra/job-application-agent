@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>__NAME__</title>
+<style>
+  @page { size: A4; margin: 10mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: __FONTSIZE__pt;
+         line-height: 1.26; color: #000; margin: 0; }
+  h1 { font-size: 16pt; margin: 0 0 1.5pt; letter-spacing: -0.2pt; }
+  .headline { font-size: __FONTSIZE__pt; margin: 0 0 2pt; }
+  .contact, .links { font-size: __SMALLpt__pt; margin: 0 0 1pt; }
+  .links a { color: #000; text-decoration: underline; }
+  h2 { font-size: __SMALLpt__pt; letter-spacing: 0.7pt; margin: 5.5pt 0 2pt;
+       border-bottom: 0.5pt solid #000; padding-bottom: 1pt; }
+  p.summary { margin: 0; text-align: justify; }
+  .role { margin-top: 3pt; }
+  .role .line { display: flex; justify-content: space-between; gap: 8pt; }
+  .role .who { font-weight: bold; }
+  .role .when { white-space: nowrap; }
+  ul { margin: 1pt 0 0; padding-left: 10pt; }
+  li { margin: 0 0 1pt; }
+  .skills div, .edu div { margin: 0 0 1pt; }
+  .skills b, .edu b { font-weight: bold; }
+</style></head>
+<body>
+  <h1>__NAME__</h1>
+  <div class="headline">__HEADLINE__</div>
+  <div class="contact">__CONTACT__</div>
+  <div class="links">__LINKS__</div>
+  __BODY__
+</body></html>
