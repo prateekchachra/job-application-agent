@@ -100,6 +100,25 @@ fi
 
 cd "$DEST"
 git init -q
+
+# The commit AUTHOR is the one piece of personal data that gets into a public
+# repo through metadata rather than through a file, so no amount of scanning
+# the tree above would have caught it. Your real address would be permanent
+# and public in the history of the first commit.
+#
+# GitHub hands out a noreply address for exactly this: Settings -> Emails,
+# `<id>+<username>@users.noreply.github.com`. Set PUBLIC_EMAIL (and optionally
+# PUBLIC_NAME) and the export uses it; leave it unset and this says which
+# address it is about to bake in, so the choice is at least made knowingly.
+if [ -n "${PUBLIC_EMAIL:-}" ]; then
+  git config user.email "$PUBLIC_EMAIL"
+  git config user.name "${PUBLIC_NAME:-$(git -C "$SRC" config user.name)}"
+  echo "author:     ${PUBLIC_NAME:-$(git -C "$SRC" config user.name)} <$PUBLIC_EMAIL>"
+else
+  echo "author:     $(git -C "$SRC" config user.email) - set PUBLIC_EMAIL to a" >&2
+  echo "            noreply address if you would rather not publish that." >&2
+fi
+
 git add -A
 git commit -q -m "A job search that runs itself, and stops short of submit
 
