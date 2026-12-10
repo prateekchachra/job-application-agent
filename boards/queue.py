@@ -174,6 +174,11 @@ def main():
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--done", metavar="URL")
     ap.add_argument("--skip", metavar="URL")
+    ap.add_argument("--reopen", metavar="WHAT",
+                    help="put a role back on the must-apply list: clears its "
+                         "status and its offered_on stamp. Takes a url or an "
+                         "unambiguous fragment, and --all for every "
+                         "assumed_applied entry at once")
     ap.add_argument("--why", default="")
     ap.add_argument("--prune", action="store_true")
     ap.add_argument("--applied", metavar="URL",
@@ -281,6 +286,40 @@ def main():
             hit["why"] = a.why
         save(q)
         print(f"{status}: {hit['company']} - {hit['title']}")
+        return 0
+
+    if a.reopen:
+        # The undo for `assumed_applied`, which is the one status in this file
+        # written on an INFERENCE rather than on something he said: a tailored
+        # resume for the company exists in ~/Downloads, and on 2026-12-10 he
+        # said he had applied to "99% of them". 47 entries were marked that
+        # way in one pass, so getting one back has to be one command, not a
+        # hand edit of the JSON.
+        #
+        # It clears `offered_on` as well as the status. Leaving the stamp
+        # would put the entry back to `pending` and still keep it off every
+        # future list, which is the silent half-fix this file keeps meeting.
+        if a.reopen == "--all" or a.all:
+            hits = [x for x in q if x.get("status") == "assumed_applied"]
+            if not hits:
+                print("nothing is marked assumed_applied", file=sys.stderr)
+                return 1
+        else:
+            hit, err = find(q, a.reopen)
+            if err:
+                print(err, file=sys.stderr)
+                return 1
+            hits = [hit]
+        for hit in hits:
+            hit["status"] = "pending"
+            hit.pop("offered_on", None)
+            hit.pop("resolved_on", None)
+            hit.pop("why", None)
+        save(q)
+        for hit in hits[:12]:
+            print(f"reopened: {hit['company']} - {hit['title']}")
+        if len(hits) > 12:
+            print(f"... and {len(hits) - 12} more")
         return 0
 
     if a.prune:

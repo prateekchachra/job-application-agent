@@ -2347,3 +2347,77 @@ check("a missing export returns no contacts", _none, [])
 check("and says where to get one", "Data privacy" in _note2, True)
 check("the section still renders without one",
       ctc.section(_ROWS, contacts=[])[0], "## Where you know someone")
+
+
+# --- once offered, never offered again -------------------------------------
+# The fixed thirty, drawn every morning from everything currently open, served
+# him the SAME roles day after day: 135 pending entries at 74 companies, 62 of
+# them already flagged must_apply. "It's the same list and I've already applied
+# to 99% of them ... only the new ones" (2026-12-10). So a role that has been
+# on a list carries `offered_on` and is not picked again, and the list has no
+# target length at all.
+_off_row = dict(_closed_row, title="Offered Yesterday",
+                url="https://job-boards.greenhouse.io/adyen/jobs/333333")
+_off_queue = [{"company": "Adyen", "title": "Offered Yesterday",
+               "url": "https://job-boards.greenhouse.io/adyen/jobs/333333",
+               "status": "pending", "offered_on": "2026-12-09"}]
+
+check("a role already offered is not offered again",
+      w.must_apply([_off_row], _off_queue, _SC), [])
+# The control: the same row against an unstamped queue IS picked, so the
+# assertion above cannot pass merely because the row fails to score.
+check("the control row is picked when it was never offered",
+      [r["title"] for r in w.must_apply([_off_row], [], _SC)],
+      ["Offered Yesterday"])
+check("--repeat brings an already-offered role back",
+      [r["title"] for r in
+       w.must_apply([_off_row], _off_queue, _SC, skip_offered=False)],
+      ["Offered Yesterday"])
+
+# A stamp written against one source's URL must hold when the same job reaches
+# the list through another source tomorrow - the role_key rule that already
+# governs `resolved`, applied to `offered_on` too.
+_off_key_queue = [{"company": "Adyen", "title": "Offered Yesterday",
+                   "url": "https://other-source.example/adyen/offered-yesterday",
+                   "status": "pending", "offered_on": "2026-12-09"}]
+check("the stamp follows the role, not the link",
+      w.must_apply([_off_row], _off_key_queue, _SC), [])
+
+# `assumed_applied` resolves a role like any other finished status. It is the
+# weakest claim in the file - a tailored resume in ~/Downloads plus his word
+# that he applied to 99% of them - so it must take the role off the list
+# without ever counting as a pipeline stage.
+check("assumed_applied is a resolved status", "assumed_applied" in w.RESOLVED_STATUSES, True)
+check("an assumed-applied role is not offered",
+      w.must_apply([_off_row], [dict(_off_queue[0], offered_on=None,
+                                     status="assumed_applied")], _SC), [])
+check("assumed_applied is not a pipeline stage",
+      "assumed_applied" in qu.STAGES, False)
+
+# No target length. Five new roles give five, and the cap is opt-in.
+_many = [dict(_closed_row, title=f"Role {i}", company=f"Co{i}",
+              url=f"https://job-boards.greenhouse.io/co{i}/jobs/{900000+i}")
+         for i in range(5)]
+check("with no cap the list is as long as there are new roles",
+      len(w.must_apply(_many, [], _SC)), 5)
+check("--must still caps it", len(w.must_apply(_many, [], _SC, 2)), 2)
+check("the default is no cap at all", w.MUST_APPLY_DEFAULT, None)
+# An empty list is a true answer about the day, not a failure to fill a quota.
+check("a day with nothing new gives an empty list",
+      w.must_apply([_off_row], _off_queue, _SC), [])
+
+# stamp_offered writes the date, and only once.
+_to_stamp = [{"company": "Adyen", "title": "Offered Yesterday",
+              "url": "https://job-boards.greenhouse.io/adyen/jobs/333333",
+              "status": "pending"},
+             {"company": "Other", "title": "Untouched",
+              "url": "https://job-boards.greenhouse.io/other/jobs/444444",
+              "status": "pending"}]
+check("stamp_offered stamps the offered role",
+      (w.stamp_offered(_to_stamp, [_off_row], "2026-12-10"),
+       _to_stamp[0].get("offered_on"), _to_stamp[1].get("offered_on")),
+      (1, "2026-12-10", None))
+check("stamping twice does not move the date",
+      (w.stamp_offered(_to_stamp, [_off_row], "2026-12-11"),
+       _to_stamp[0]["offered_on"]),
+      (0, "2026-12-10"))

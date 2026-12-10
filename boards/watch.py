@@ -22,7 +22,8 @@ Find-and-report only: it never applies to anything.
   python3 -I watch.py --all           # every current match
   python3 -I watch.py --dry-run       # don't write state (pair with --all)
   python3 -I watch.py --no-jobthing   # boards only, skip the aggregator
-  python3 -I watch.py --must 10       # how many to put on the must-apply list
+  python3 -I watch.py --must 10       # cap the must-apply list at ten
+  python3 -I watch.py --repeat        # include roles already offered before
 """
 
 import argparse
@@ -76,7 +77,24 @@ REPORT = os.path.join(HERE, "latest-report.md")
 # rank.
 # Raised from 15 to 30 the same day: "make it 30 across all the cities I
 # mentioned. I'll apply and update the result."
-MUST_APPLY_DEFAULT = 30
+#
+# **AND THEN DROPPED ALTOGETHER, 2026-12-10.** A fixed 30, drawn from
+# everything currently open, meant the same roles were served every morning:
+# "It's the same list and I've already applied to 99% of them. No need to have
+# a fixed number always haha, only the new ones." So there is no target length
+# any more. `--must` still caps the list for a day he wants a short one, and
+# with no cap the list is however many genuinely new roles qualify, including
+# none. The city-coverage rule below only ever mattered because a fixed 30 had
+# to be shared out; with no cap it has nothing to do and quietly does nothing.
+MUST_APPLY_DEFAULT = None
+
+# Statuses that take a role off the list for good. `assumed_applied` is the
+# weakest of them and is recorded separately on purpose: it does not mean he
+# told us he applied, it means a tailored resume for that company exists in
+# ~/Downloads and he said on 2026-12-10 that he had applied to "99% of them".
+# It is deliberately NOT a pipeline stage, so `--pipeline` still shows only
+# what he confirmed himself and an inference never counts as an outcome.
+RESOLVED_STATUSES = ("drafted", "skipped", "closed", "assumed_applied")
 
 
 @contextlib.contextmanager
@@ -792,20 +810,70 @@ def close_vanished(queue, live, today):
     return closed, struck
 
 
-def must_apply(matches, queue, sc, limit, per_company=PER_COMPANY,
-               cover_cities=True):
-    """The best few still waiting: his families, not visa-blocked, best first.
+def stamp_offered(queue, must, today):
+    """Record that these roles were put in front of him, so they are not again.
+
+    Called once the day's list is settled, and the stamp is what makes the
+    list new-only: `must_apply` treats any entry carrying `offered_on` as
+    already served. Matched on `role_key` as well as the URL, because the same
+    job reaching the list through a second source must not come back tomorrow
+    under that source's link.
+
+    Returns the number of entries newly stamped. A role picked for the list
+    that has no queue entry yet is stamped by the queue-add below instead,
+    which writes `offered_on` into the new entry.
+    """
+    keys = {m.get("url") for m in must}
+    keys |= {k for k in (role_key(m) for m in must) if k}
+    keys.discard(None)
+    stamped = 0
+    for q in queue:
+        if q.get("offered_on"):
+            continue
+        if q.get("url") in keys or role_key(q) in keys:
+            q["offered_on"] = today
+            stamped += 1
+    return stamped
+
+
+def must_apply(matches, queue, sc, limit=None, per_company=PER_COMPANY,
+               cover_cities=True, skip_offered=True):
+    """What to apply to that has not been offered before.
 
     Resolved and already-seen roles are matched on `role_key`, not on the URL:
-    a role he has drafted, skipped or applied to must not come back because a
+    a role already drafted, skipped or applied to must not come back because a
     second source publishes the same job under a different link.
+
+    **ONCE OFFERED, NEVER OFFERED AGAIN** (2026-12-10). This used to return a
+    fixed `MUST_APPLY_DEFAULT` of 30 drawn from everything currently open, so
+    a quiet morning still gave him something to do. In practice it gave him
+    the SAME something every morning: 135 pending entries at 74 companies, 62
+    of them already flagged `must_apply`, re-ranked and re-served each day. He
+    put it plainly - "It's the same list and I've already applied to 99% of
+    them ... only the new ones" - so an entry that has been on a list carries
+    `offered_on` and is never picked again.
+
+    The length follows from that and is NOT a target. `limit` is a cap, and
+    None means no cap: on a day when three new roles qualify the list is
+    three long, and on a day when none do it is empty. An empty list is a
+    true answer about the day, not a failure to fill a quota.
+
+    `skip_offered=False` ignores the stamps, for a deliberate look back over
+    everything still open.
     """
     labels = city_labels()
     done = [q for q in queue
-            if q.get("status") in ("drafted", "skipped", "closed")
+            if q.get("status") in RESOLVED_STATUSES
             or q.get("stage")]
     resolved = {q.get("url") for q in done}
     resolved |= {k for k in (role_key(q) for q in done) if k}
+    if skip_offered:
+        # An entry that has already been put in front of him. Kept apart from
+        # `resolved` so the reason a role is absent stays legible: resolved
+        # means acted on, offered means seen and not acted on.
+        offered = [q for q in queue if q.get("offered_on")]
+        resolved |= {q.get("url") for q in offered}
+        resolved |= {k for k in (role_key(q) for q in offered) if k}
     pool, seen_roles = [], set()
     for r in matches:
         s = r.get("scored") or {}
@@ -841,7 +909,7 @@ def must_apply(matches, queue, sc, limit, per_company=PER_COMPANY,
     if cover_cities:
         covered = set()
         for r in ranked:
-            if len(picks) >= limit:
+            if limit is not None and len(picks) >= limit:
                 break
             city = (r["scored"].get("city") or "").lower()
             if not city:
@@ -856,7 +924,7 @@ def must_apply(matches, queue, sc, limit, per_company=PER_COMPANY,
                 covered.add(label)
 
     for r in ranked:
-        if len(picks) >= limit:
+        if limit is not None and len(picks) >= limit:
             break
         if id(r) in chosen:
             continue
@@ -963,7 +1031,10 @@ def main():
     ap.add_argument("--no-sponsors", action="store_true",
                     help="skip the IND register check")
     ap.add_argument("--must", type=int, default=MUST_APPLY_DEFAULT,
-                    help="how many roles to put on the must-apply list")
+                    help="cap the must-apply list at N roles "
+                         "(default: no cap, however many are new)")
+    ap.add_argument("--repeat", action="store_true",
+                    help="offer roles already served on an earlier list too")
     ap.add_argument("--jobthing-max", type=int, default=jobthing.DEFAULT_MAX)
     ap.add_argument("--jobthing-workers", type=int,
                     default=jobthing.DEFAULT_WORKERS,
@@ -1066,7 +1137,8 @@ def main():
                                       # have.
                                       body=row.get("text") or None)
 
-    must = must_apply(matches, queue, sc, args.must)
+    must = must_apply(matches, queue, sc, args.must,
+                      skip_offered=not args.repeat)
 
     # How settled each employer is, then his preference applied: settled
     # first, scoring order kept inside each band (config.yaml,
@@ -1128,7 +1200,12 @@ def main():
                           "sponsor": r["scored"]["sponsor"],
                           "note": r["scored"]["why"],
                           "must_apply": any(m["url"] == r["url"] for m in must)})
+            # A role that goes onto today's list is stamped as it is created,
+            # or tomorrow's run would offer it again as though it were new.
+            if entry["must_apply"]:
+                entry["offered_on"] = today
             queue.append(entry)
+        stamp_offered(queue, must, today)
         save_json(QUEUE, merge_queue(queue, QUEUE))
 
     show = matches if args.all else fresh
@@ -1169,8 +1246,11 @@ def main():
         # fluff". The sponsor paragraph went when the search was cut to Spain,
         # where he needs no permit from anyone, so it was explaining a rule
         # that no longer applies to a single row on the list.
-        blurb = ("Best still waiting, today. Scored out of 6: 4 for role fit, "
-                 "2 for location.")
+        # "Only the new ones" (2026-12-10): everything here is a role that
+        # has never been on one of these lists, so the count varies by the
+        # day and a short list is the honest answer rather than a thin one.
+        blurb = ("New since the last list, never offered before. Scored out "
+                 "of 6: 4 for role fit, 2 for location.")
         if any(r.get("needs_sponsor") for r in must):
             blurb += (" A role needing sponsorship is here only if the "
                       "company is on the IND register.")
@@ -1303,9 +1383,14 @@ def main():
             cells += [loc, r["url"]]
             lines.append("| " + " | ".join(cells) + " |")
     elif not must:
-        lines.append("No new roles this run, and nothing left on the must-apply list.")
+        # Not a failure to fill a quota: it means every role currently open
+        # and in his families has already been put in front of him once.
+        lines.append("No new roles this run, and nothing on the must-apply "
+                     "list that has not already been offered. "
+                     "`--repeat` lists everything still open.")
     else:
-        lines.append("No new roles this run; the list above is the backlog.")
+        lines.append("No new roles this run; the list above is what is new "
+                     "to the must-apply list.")
 
     if register and any_place_needs_sponsorship(rules):
         lines += ["", f"_IND sponsor register: {register.count} organisations, "
